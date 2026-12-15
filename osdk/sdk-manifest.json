@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-492-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4920",
+  "ontologySha256": "7c1c91793be19b91ff0ca68f8c805ee100313416f046b2c8a758fc646e25fb2f",
+  "ontologyMetadataSha256": "5811b717fd801c36f1b0763385341d2f194234a26b2c60a8337e391f59d4d9e1",
+  "sdkTreeSha256": "cff5c7c23f813bf46260788dc7b9f480193480178c27df1abbbb4b9faeefdfb4",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d1c05bf1eb87222da2bd43dbafb668c1d79e3b13cd6e5f4106e054c3ab180602"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "8b2039e25dc0fb87b4497e70a17c42504f2df0b890255fc6efeef2a4e2aadbb8"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "4c58ebe843b2f6a87f9e02fcf64faa84868dfdd3048019191c96aad833db76f4"
+    },
+    {
+      "path": "sdk/ontology/actions/assessCarrierCompliance.ts",
+      "sha256": "313706c442ced6c367558ee8edae2c6a3bb52a8dc640f66d5b7d3679c79aa42e"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchShipment.ts",
+      "sha256": "60290aec5ab64025a3174f68d490c86559addf2f6ca56287ee884da8f7b3bbfa"
+    },
+    {
+      "path": "sdk/ontology/actions/registerShipmentIntake.ts",
+      "sha256": "a521cea1031ab21a86376f77e5558d6baf46dff8aede8d29dbee8b83aac634ef"
+    },
+    {
+      "path": "sdk/ontology/actions/settleConsignment.ts",
+      "sha256": "ec2524bc381282116c109cfffe929aa11872b137bc7da85fda5f5abe1c117071"
+    },
+    {
+      "path": "sdk/ontology/actions/updateShipmentStatus.ts",
+      "sha256": "5f835e418f6b07a24fc7873ce3605232b29fbe87a853b02a9c63d8a04338d78d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c6916a437105f7d22468285cef27b1319565eb7efdf740bf1c1c7d645bf4a049"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "dbb9ffc78c425766bcf7d1ea4abd48084797caafd0f6a1cf2f393e56e82823f6"
+    },
+    {
+      "path": "sdk/ontology/objects/Carrier.ts",
+      "sha256": "47f4e5cac9b99dbe1c3b1a7d1790634b83f6e65d4968b9d5ef02a64a95629d9c"
+    },
+    {
+      "path": "sdk/ontology/objects/Consignment.ts",
+      "sha256": "4d073af95b81248719de9d5156999a36ba5f3a4676840d37e3be24b36545a9ff"
+    },
+    {
+      "path": "sdk/ontology/objects/DispatchOrder.ts",
+      "sha256": "7ccc57af45dc61e23d9716f3cbde86abffe74d2259662cd73c4294d369799f88"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryAssessment.ts",
+      "sha256": "b9a8f870c27de0f2a3091d3504c23a6d17e1b16e1bf924577d70a0dc44c2ccbb"
+    },
+    {
+      "path": "sdk/ontology/objects/Route.ts",
+      "sha256": "c95fbe5e26a6d4c99dcefcfcc296d34a9097338266fd2272296387eb9332c32a"
+    },
+    {
+      "path": "sdk/ontology/objects/Shipment.ts",
+      "sha256": "f6a1bb4ceb8d5e175899ab4c95db72ad619c41af0f269fb2930f933d67980694"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
