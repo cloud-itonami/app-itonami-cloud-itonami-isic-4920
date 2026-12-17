@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-4920" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-492-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.communityfreighttransport" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic4920" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic4920" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Community Freight Transport Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for ISIC Rev.5 4920 community freight transport covering shipment intake, regulatory assessment, multi-modal routing, dispatch, and consignment settlement for local carriers." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/community-freight-transport-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-4920 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-4920: cloud-itonami-isic-4920" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic4920ToRepositoryAnchor",
+    "fromObject": "Isic4920SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic4920ToCanonicalParent",
+    "fromObject": "Isic4920SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 40 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-4920-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "Shipment": "entityId",
-  "Carrier": "entityId",
-  "Route": "entityId",
-  "Consignment": "entityId",
-  "RegulatoryAssessment": "entityId",
-  "DispatchOrder": "entityId"
+  "Isic4920SchemeEntry": "schemeEntryId",
+  "Isic4920ConceptNode": "conceptNodeId",
+  "Isic4920CrosswalkEdge": "crosswalkEdgeId",
+  "Isic4920Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-shipment-intake": {
-    "objectType": "Shipment",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic4920SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "assess-carrier-compliance": {
-    "objectType": "RegulatoryAssessment",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic4920ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "dispatch-shipment": {
-    "objectType": "DispatchOrder",
-    "primaryKey": "entityId"
-  },
-  "settle-consignment": {
-    "objectType": "Consignment",
-    "primaryKey": "entityId"
-  },
-  "update-shipment-status": {
-    "objectType": "Shipment",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic4920CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
