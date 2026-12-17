@@ -1,16 +1,17 @@
-export {
-  assessCarrierCompliance,
-  dispatchShipment,
-  registerShipmentIntake,
-  settleConsignment,
-  updateShipmentStatus,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
-export { Carrier, Consignment, DispatchOrder, RegulatoryAssessment, Route, Shipment } from './ontology/objects.js';
+export {
+  RepositoryAnchor,
+  Isic4920ConceptNode,
+  Isic4920CrosswalkEdge,
+  Isic4920Receipt,
+  Isic4920SchemeEntry,
+  BunruiTaikeiScheme,
+} from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
 export * as $Queries from './ontology/queries.js';

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Shipment } from './Shipment.js';
+import type { Isic4920ConceptNode } from './Isic4920ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace Consignment {
+export namespace Isic4920CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDisputed'
-    | 'paymentStatus'
-    | 'proofOfDeliveryRef'
-    | 'settledAt'
-    | 'settlementAmount'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly consignments: Shipment.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4920ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace Consignment {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace Consignment {
     /**
      *   property status: active
      *
-     *   display name: 'IsDisputed'
+     *   display name: 'MappingRelation'
      */
-    readonly isDisputed: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PaymentStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly paymentStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProofOfDeliveryRef'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proofOfDeliveryRef: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettledAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly settledAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementAmount'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly settlementAmount: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace Consignment {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<Consignment, Consignment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4920CrosswalkEdge, Isic4920CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Consignment.Props = keyof Consignment.Props,
-  > = $Osdk.Instance<Consignment, OPTIONS, K>;
+    K extends keyof Isic4920CrosswalkEdge.Props = keyof Isic4920CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4920CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Consignment.Props = keyof Consignment.Props,
+    K extends keyof Isic4920CrosswalkEdge.Props = keyof Isic4920CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface Consignment extends $ObjectTypeDefinition {
+export interface Isic4920CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'Consignment';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4920CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: Consignment.ObjectSet;
-    props: Consignment.Props;
-    linksType: Consignment.Links;
-    strictProps: Consignment.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'Consignment';
-    description: 'A consignment settlement record linking a shipment to its carrier, capturing billing, proof-of-delivery, and payment status.';
-    displayName: 'Consignment';
+    objectSet: Isic4920CrosswalkEdge.ObjectSet;
+    props: Isic4920CrosswalkEdge.Props;
+    linksType: Isic4920CrosswalkEdge.Links;
+    strictProps: Isic4920CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4920CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4920 concepts to external registries.';
+    displayName: 'ISIC-4920 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface Consignment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      consignments: $ObjectMetadata.Link<Shipment, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic4920ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface Consignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface Consignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDisputed'
+       *   display name: 'MappingRelation'
        */
-      isDisputed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PaymentStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      paymentStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProofOfDeliveryRef'
+       *   display name: 'RepositoryAnchorId'
        */
-      proofOfDeliveryRef: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettledAt'
+       *   display name: 'TargetConceptCode'
        */
-      settledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementAmount'
+       *   display name: 'TargetSchemeCode'
        */
-      settlementAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface Consignment extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.Consignment';
+    rid: 'ri.Isic4920CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const Consignment = {
+export const Isic4920CrosswalkEdge = {
   type: 'object',
-  apiName: 'Consignment',
+  apiName: 'Isic4920CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.Consignment',
+    rid: 'ri.Isic4920CrosswalkEdge',
   },
-} satisfies Consignment & { internalDoNotUseMetadata: { rid: string } } as Consignment;
+} satisfies Isic4920CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4920CrosswalkEdge;
